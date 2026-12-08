@@ -1,0 +1,16 @@
+[02/11/2026, 9:41:12 PM] Kamran Bhatti: Assalam o alaikum bhai, main Lahore mein 3 restaurants chalata hun (Biryani Point)
+[02/11/2026, 9:41:40 PM] Kamran Bhatti: humein apni delivery app chahiye, foodpanda wale 25% commission le jaate hain
+[02/11/2026, 9:42:05 PM] Kamran Bhatti: customers menu dekh saken, order kar saken aur order track kar saken map par
+[02/11/2026, 9:42:31 PM] Kamran Bhatti: payment JazzCash aur Easypaisa se ho, aur cash on delivery bhi rakhna hai
+[02/11/2026, 9:43:02 PM] Kamran Bhatti: <Media omitted>
+[02/11/2026, 9:43:30 PM] Kamran Bhatti: ye dekho foodpanda jaisa design chahiye lekin simple sa
+[02/11/2026, 9:44:10 PM] Kamran Bhatti: app fast honi chahiye, customers wait nahi karte
+[02/11/2026, 9:44:52 PM] Kamran Bhatti: har branch ka manager apne orders dekhe aur accept/reject kare
+[02/11/2026, 9:45:20 PM] Kamran Bhatti: riders ke liye alag app ya screen ho jismein unko address aur customer ka number mile
+[02/11/2026, 9:46:01 PM] Kamran Bhatti: mujhe roz ki sales report chahiye har branch ki, WhatsApp par aa jaye to best hai
+[02/11/2026, 9:46:40 PM] Kamran Bhatti: order 1500 se zyada ho to delivery free, warna 150 rupay delivery charges
+[02/11/2026, 9:47:15 PM] Kamran Bhatti: Ramzan se pehle launch karna hai, budget 8 lakh tak
+[02/11/2026, 9:47:50 PM] Kamran Bhatti: aur haan app Urdu aur English dono mein ho
+[02/11/2026, 9:48:22 PM] Kamran Bhatti: customer ko order confirm hone par SMS bhi jaye
+[02/11/2026, 9:49:05 PM] Kamran Bhatti: data secure hona chahiye, pichli baar hamara Facebook page hack ho gaya tha
+[02/11/2026, 9:49:40 PM] Kamran Bhatti: loyalty points wala system abhi nahi chahiye, baad mein dekhenge
