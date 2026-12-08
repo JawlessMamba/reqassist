@@ -293,7 +293,7 @@ def _insert_story(
 def _persist_initial(
     conn: Conn, run_id: UUID, org_id: UUID, project_id: UUID, draft: AnalysisDraft, us_start: int
 ) -> dict[str, int]:
-    """One transaction: the previous version stays current until this commits (spec Â§5.3 step 9)."""
+    """One transaction: the previous version stays current until this commits (spec §5.3 step 9)."""
     spec.delete_ai_requirements(conn, org_id, project_id)
     spec.delete_issues(conn, org_id, project_id, ("open", "resolved", "dismissed"))
     spec.delete_unanswered_questions(conn, org_id, project_id)

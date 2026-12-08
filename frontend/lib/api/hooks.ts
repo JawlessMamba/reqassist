@@ -195,7 +195,7 @@ export function useRuns(projectId: string) {
   });
 }
 
-/** Polls a run every 2 s until it finishes (spec Â§2.3). */
+/** Polls a run every 2 s until it finishes (spec §2.3). */
 export function useRun(runId: string | null) {
   return useQuery({
     queryKey: keys.run(runId ?? "none"),
@@ -214,7 +214,7 @@ function stripNull<T extends object>(o: T): Partial<T> {
   return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
 }
 
-/** Optimistic edit of one item inside the cached spec, rolled back with a toast on failure (spec Â§3.1). */
+/** Optimistic edit of one item inside the cached spec, rolled back with a toast on failure (spec §3.1). */
 function useSpecItemMutation<TBody extends object, TOut>(
   projectId: string,
   list: "requirements" | "stories" | "issues" | "questions",
