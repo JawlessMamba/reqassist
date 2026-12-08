@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* ReqAssist design tokens (spec §4.1). Components use these through Tailwind classes only:
+   never hard-code hex values in components. */
+:root {
+  --bg: #0a0a0a;
+  --surface-1: #111111;
+  --surface-2: #171717;
+  --surface-3: #1f1f1f;
+  --border: #262626;
+  --border-strong: #333333;
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a1;
+  --text-muted: #6b6b6b;
+  --accent: #ff6a1a;
+  --accent-hover: #ff8540;
+  --accent-subtle: rgba(255, 106, 26, 0.12);
+  --accent-fg: #0a0a0a;
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --info: #60a5fa;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale: size / line height (spec §4.1) */
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-large: 16px;
+  --text-large--line-height: 24px;
+  --text-h3: 20px;
+  --text-h3--line-height: 28px;
+  --text-h2: 24px;
+  --text-h2--line-height: 32px;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-h1--letter-spacing: -0.01em;
+  --text-hero: 48px;
+  --text-hero--line-height: 56px;
+  --text-hero--letter-spacing: -0.01em;
+
+  /* Radius: 6 inputs/badges, 10 cards/buttons, 14 modals */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Borders instead of shadows; popovers and modals only */
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  --spacing-sidebar: 240px;
+  --spacing-sidebar-collapsed: 56px;
+  --spacing-topbar: 56px;
+  --spacing-drawer: 420px;
+  --container-content: 1200px;
+
+  --ease-soft: var(--ease-out-soft);
+
+  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
+  --animate-pulse-accent: pulse-accent 1.6s ease-in-out infinite;
+  --animate-rise: rise 220ms var(--ease-out-soft) both;
+  --animate-fade: fade 200ms var(--ease-out-soft) both;
+  --animate-slide-in: slide-in 240ms var(--ease-out-soft) both;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes pulse-accent {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--accent-subtle);
+      opacity: 1;
+    }
+    50% {
+      box-shadow: 0 0 0 6px var(--accent-subtle);
+      opacity: 0.85;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(16px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+  }
+  ::selection {
+    background: var(--accent-subtle);
+  }
+  /* Visible focus on every interactive element (spec §4.1 accessibility) */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  * {
+    border-color: var(--border);
+  }
+}
+
+@layer utilities {
+  /* Selected table row: 2px orange left edge (spec §4.1 tables). */
+  .selected-edge {
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  /* Textareas that grow with their content. */
+  .autosize {
+    field-sizing: content;
+  }
+  .select-chevron {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a1' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 10px center;
+    background-size: 14px;
+  }
+  /* The only decorative element: a faint orange glow behind the marketing hero (spec §4.1). */
+  .hero-glow {
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255, 106, 26, 0.14), transparent 70%);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .stagger > * {
+    animation: var(--animate-rise);
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 30ms;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 60ms;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 90ms;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 120ms;
+  }
+  .stagger > *:nth-child(6) {
+    animation-delay: 150ms;
+  }
+  .stagger > *:nth-child(7) {
+    animation-delay: 180ms;
+  }
+  .stagger > *:nth-child(8) {
+    animation-delay: 210ms;
+  }
+  .stagger > *:nth-child(9) {
+    animation-delay: 240ms;
+  }
+  .stagger > *:nth-child(10) {
+    animation-delay: 270ms;
+  }
+  .stagger > *:nth-child(n + 11) {
+    animation: none;
+  }
+}
+
+/* Respect reduced motion: keep only opacity changes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
