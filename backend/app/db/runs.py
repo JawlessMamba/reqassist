@@ -83,7 +83,8 @@ def fail_orphaned_runs(conn: Conn) -> int:
            where status in ('queued', 'running')"""
     )
     conn.execute(
-        """update projects p set status = case when p.current_run_id is null then 'draft' else 'ready' end
+        """update projects p
+           set status = (case when p.current_run_id is null then 'draft' else 'ready' end)::project_status
            where p.status = 'analyzing'"""
     )
     return res.rowcount

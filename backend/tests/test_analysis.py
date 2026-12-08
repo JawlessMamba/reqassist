@@ -220,3 +220,23 @@ def test_exports(client: TestClient, user: User) -> None:
     if p.status_code == 200:
         assert p.content.startswith(b"%PDF")
     assert db_query("select count(*) from audit_log where action = 'export' and entity_id = %s", (pid,))[0][0] >= 5
+
+
+def test_startup_recovery_fails_orphaned_runs(client: TestClient, user: User) -> None:
+    import psycopg
+
+    from app.db.runs import fail_orphaned_runs
+    from tests.conftest import DB_URL
+
+    done = _project_with_source(client, user)
+    run = _analyze(client, user, done)
+    fresh = _project_with_source(client, user)
+    db_query("update analysis_runs set status = 'running', finished_at = null where id = %s", (run["id"],))
+    db_query("update projects set status = 'analyzing' where id in (%s, %s)", (done, fresh))
+    with psycopg.connect(DB_URL, autocommit=True) as conn:
+        assert fail_orphaned_runs(conn) >= 1
+    assert db_query("select status, error_code from analysis_runs where id = %s", (run["id"],)) == [
+        ("failed", "INTERNAL")
+    ]
+    assert db_query("select status::text from projects where id = %s", (done,)) == [("ready",)]
+    assert db_query("select status::text from projects where id = %s", (fresh,)) == [("draft",)]
