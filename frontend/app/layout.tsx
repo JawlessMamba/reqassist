@@ -17,7 +17,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-bg text-fg">
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before React
+          hydrates; this only silences attribute mismatches on this one element, not its children. */}
+      <body className="min-h-full bg-bg text-fg" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>
