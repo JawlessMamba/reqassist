@@ -62,6 +62,7 @@ The targets are aims, not promises. The report states the real numbers, explains
 | Date | Input | Requirements | Stories | Issues | Questions | LLM calls | Tokens in / out | Wall time | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-08 | `wa_food_delivery.txt` (Roman Urdu WhatsApp chat), pipeline smoke | 19 | – | – | – | – | – | 58.7 s → 27.7 s | Before and after the bulk tier, the overview/stories overlap and the output caps. All 19 quotes verified. |
+| 2026-12-14 | Same chat + a one-line TXT upload, production (Render free plan + Vercel) | 19 | 12 | 12 | 12 | 9 | 10,497 / 6,911 | 33.7 s | All five exports including PDF OK. |
 | 2026-12-08 | Same chat + a one-line TXT upload, full API flow on live Supabase + Groq | 20 | 13 | 13 | 10 | 9 | 10,688 / 7,365 | 61.4 s | Includes queueing, upload processing and persistence. Exports: DOCX, MD, CSV, JSON OK; PDF needs the Docker image. |
 
 Reproduce the smoke run with `uv run python -m eval.smoke_pipeline` (uses your Groq quota).

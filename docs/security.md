@@ -71,6 +71,8 @@ Files get random storage names in a private bucket and are never executed or ren
 | Live: real Supabase ES256 token accepted; tampered token rejected with 401 | Pass | 2026-12-08 |
 | Live: account deletion removes the Supabase auth user | Pass | 2026-12-08 |
 | Live: CSP and security headers served by the web app | Pass | 2026-12-08 |
+| Production: CORS allows only https://reqassist.vercel.app (a foreign origin gets 400) | Pass | 2026-12-14 |
+| Production: tampered token 401, upload to private bucket, account deletion removes the auth user | Pass | 2026-12-14 |
 | Prompt-injection set (10 cases) | Pending, see [evaluation.md](evaluation.md#security-tests) | |
 | Production bundle grep for `sb_secret_`, `service_role`, `gsk_` | Pending (run after deploy) | |
 

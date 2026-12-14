@@ -8,10 +8,10 @@
 | --- | --- | --- | --- |
 | 0.1 | Repo and tooling: monorepo, CLAUDE.md, docs/, README, .gitignore, .env.example files, Makefile | Fresh clone + `make dev` prints run instructions | ✅ (`scripts/dev.ps1` on Windows) |
 | 0.2 | Frontend scaffold: Next.js + TS strict + Tailwind, tokens in globals.css, Geist, token preview page | `/dev/tokens` shows every token and variant | ✅ |
-| 0.3 | Backend scaffold: app factory, settings, JSON logging, error handler, `/health`, Dockerfile, pytest | `docker run` serves `/health`; tests pass | 🟡 tests pass; the Docker image is verified on the first Render build |
+| 0.3 | Backend scaffold: app factory, settings, JSON logging, error handler, `/health`, Dockerfile, pytest | `docker run` serves `/health`; tests pass | ✅ image built and serving on Render |
 | 0.4 | Supabase project and migrations 0001–0003, sign-up trigger | Migrations apply cleanly; RLS tests prove isolation | ✅ applied to the live project 2026-12-08 |
 | 0.5 | CI: lint, typecheck, tests, pip-audit, npm audit for both apps | Green checks on GitHub | ✅ |
-| 0.6 | First deploy: Vercel + Render, env vars, CORS locked | Production frontend calls production `/health` | ⬜ |
+| 0.6 | First deploy: Vercel + Render, env vars, CORS locked | Production frontend calls production `/health` | ✅ 2026-12-14: https://reqassist.vercel.app → https://reqassist-api.onrender.com |
 
 ## Phase 1: Accounts, projects and sources
 
@@ -48,7 +48,7 @@
 | 3.5 | Issues & Questions tab, "Copy questions for client" | | ✅ |
 | 3.6 | Refine mode with user-edit protection | US-13 | ✅ |
 | 3.7 | History tab | US-14 | ✅ |
-| 3.8 | Exports: PDF, DOCX, Markdown, Jira CSV, JSON | US-17, US-18; CSV imports into Jira or Trello | 🟡 all formats built; PDF needs the Docker image; Jira/Trello import check pending |
+| 3.8 | Exports: PDF, DOCX, Markdown, Jira CSV, JSON | US-17, US-18; CSV imports into Jira or Trello | 🟡 all five formats verified in production (PDF included); Jira/Trello import check pending |
 | 3.9 | Landing page and settings with usage and account deletion | | ✅ |
 | 3.10 | Polish: responsive, motion, empty states, axe audit | Lighthouse accessibility ≥ 90 | 🟡 responsive, motion and states done; Lighthouse/axe pending |
 

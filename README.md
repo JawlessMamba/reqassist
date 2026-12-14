@@ -7,6 +7,8 @@ ReqAssist is an AI requirements assistant for software houses. It takes messy cl
 - an ambiguity, gaps and conflicts report, plus clarifying questions for the client
 - SRS exports as PDF, DOCX and Markdown, a Jira/Trello CSV, and raw JSON
 
+**Live:** https://reqassist.vercel.app (API: https://reqassist-api.onrender.com/health)
+
 Every service runs on a free tier. Groq is the primary LLM provider. Gemini is an optional fallback and is never used for confidential projects; projects are confidential by default.
 
 | Part | Tech | Folder |
