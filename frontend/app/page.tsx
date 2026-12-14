@@ -253,6 +253,14 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-3 px-6 py-8 text-caption text-fg-muted sm:flex-row md:px-8">
           <Logo />
           <p>ReqAssist — an AI requirements assistant. Course project, 2026.</p>
+          <nav aria-label="Legal" className="flex gap-4">
+            <Link href="/privacy" className="rounded-sm hover:text-fg">
+              Privacy
+            </Link>
+            <Link href="/terms" className="rounded-sm hover:text-fg">
+              Terms
+            </Link>
+          </nav>
         </div>
       </footer>
     </div>
