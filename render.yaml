@@ -1,0 +1,35 @@
+# Render Blueprint for the ReqAssist API (free plan, Docker).
+# Render dashboard -> New -> Blueprint -> pick this repo. You will be asked for the values marked sync: false.
+services:
+  - type: web
+    name: reqassist-api
+    runtime: docker
+    plan: free
+    region: singapore              # closest Render region to the Supabase project (Tokyo)
+    rootDir: backend
+    dockerfilePath: ./Dockerfile   # relative to rootDir
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass  # redeploy on push to main only after CI is green
+    buildFilter:
+      paths:
+        - backend/**               # relative to the repo root
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: DAILY_ANALYSIS_LIMIT
+        value: "5"
+      - key: SUPABASE_URL
+        sync: false                # https://YOUR-PROJECT-REF.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false                # sb_secret_... (server only)
+      - key: DATABASE_URL
+        sync: false                # Supabase session pooler URI, password URL-encoded
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false                # https://YOUR-APP.vercel.app (comma-separate several)

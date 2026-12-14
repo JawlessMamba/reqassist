@@ -7,12 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen \u0026\u0026 tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "gen:api": "cd ../backend \u0026\u0026 uv run python -m scripts.export_openapi ../frontend/lib/api/openapi.json \u0026\u0026 cd ../frontend \u0026\u0026 openapi-typescript lib/api/openapi.json -o lib/api/schema.d.ts"
+    "gen:api": "cd ../backend && uv run python -m scripts.export_openapi ../frontend/lib/api/openapi.json && cd ../frontend && openapi-typescript lib/api/openapi.json -o lib/api/schema.d.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -51,5 +51,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

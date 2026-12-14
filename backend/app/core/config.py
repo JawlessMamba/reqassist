@@ -67,7 +67,8 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> list[str]:
-        return [o.strip() for o in self.frontend_origins.split(",") if o.strip()]
+        # Browsers send Origin without a trailing slash; tolerate one pasted into the setting.
+        return [o.strip().rstrip("/") for o in self.frontend_origins.split(",") if o.strip()]
 
     @property
     def large_models(self) -> list[str]:

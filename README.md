@@ -107,11 +107,11 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all of the above 
 
 ## Deploy (free tier)
 
-**Backend on Render** (Docker web service, free plan)
+**Backend on Render** (Docker, free plan, defined in [render.yaml](render.yaml))
 
-1. New → Web Service → connect this repo. Root directory `backend`, runtime Docker.
-2. Set the backend environment variables from the table above, with `APP_ENV=production` and `FRONTEND_ORIGINS=https://<your-app>.vercel.app`.
-3. Health check path: `/health`. Render provides `PORT`; the image listens on it.
+1. Render dashboard → **New → Blueprint** → connect this repo. Render reads `render.yaml`.
+2. Fill in the values it asks for: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL`, `GROQ_API_KEY`, and `FRONTEND_ORIGINS` (use `http://localhost:3000` until the Vercel URL exists, then change it).
+3. Render builds the Docker image and checks `/health`. Later pushes to `main` redeploy after CI passes.
 
 **Frontend on Vercel**
 
