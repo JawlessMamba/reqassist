@@ -51,6 +51,7 @@ def verify_token(token: str, settings: Settings) -> TokenClaims:
                 audience=settings.jwt_audience,
                 issuer=settings.jwt_issuer,
                 options=options,
+                leeway=settings.jwt_leeway_seconds,
             )
         elif alg in ASYMMETRIC_ALGS:
             key = _jwks_client(settings.jwks_url).get_signing_key_from_jwt(token).key
@@ -61,6 +62,7 @@ def verify_token(token: str, settings: Settings) -> TokenClaims:
                 audience=settings.jwt_audience,
                 issuer=settings.jwt_issuer,
                 options=options,
+                leeway=settings.jwt_leeway_seconds,
             )
         else:
             raise unauthorized("Invalid session token.")

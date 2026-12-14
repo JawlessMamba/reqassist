@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     # Only for projects still on the legacy shared JWT secret; new projects use JWKS (asymmetric keys).
     supabase_jwt_secret: str | None = None
     jwt_audience: str = "authenticated"
+    # Tolerated clock difference between this server and Supabase when checking iat/exp/nbf.
+    jwt_leeway_seconds: int = Field(default=60, ge=0, le=300)
     database_url: str = Field(min_length=10)
     db_pool_max: int = 8
 

@@ -38,6 +38,8 @@ Both chains can be changed through `LLM_LARGE_MODELS` / `LLM_SMALL_MODELS`, and 
 
 **D-14 · PDF export needs the Docker image.** WeasyPrint needs Pango, which native Windows lacks. The API answers with a clear 503 there, and the other formats keep working. The Docker image (used on Render) includes Pango and Noto fonts, so PDFs render Urdu names correctly.
 
+**D-19 · 60-second clock tolerance on tokens.** A laptop clock 3.5 minutes behind made every fresh Supabase token look "issued in the future", and sign-in failed with "Invalid session token". Token time checks now allow 60 seconds of drift (`JWT_LEEWAY_SECONDS`, capped at 300). Larger drift is still rejected; fix the clock instead (Windows: Settings → Time & language → Sync now).
+
 ## Frontend
 
 **D-15 · Next.js 16 conventions.** `proxy.ts` instead of middleware; async `params`. `cacheComponents` and Partial Prerendering are on, so request-time hooks sit inside `<Suspense>`.
@@ -53,4 +55,5 @@ Both chains can be changed through `LLM_LARGE_MODELS` / `LLM_SMALL_MODELS`, and 
 | Date | Change |
 | --- | --- |
 | 2026-11-23 | v1 of the master build prompt. |
+| 2026-12-14 | D-19: JWT clock tolerance. |
 | 2026-12-08 | Backend, pipeline, database and frontend built. D-01 to D-18 recorded. Migrations applied to the live Supabase project. CI green on GitHub. Startup recovery fix (enum cast), CSP header, migration runner, docs. |

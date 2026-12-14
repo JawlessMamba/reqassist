@@ -30,11 +30,19 @@ def test_tampered_token_is_401(client: TestClient, user: User) -> None:
 
 def test_expired_wrong_audience_wrong_issuer_are_401(client: TestClient, user: User) -> None:
     for token in (
-        make_token(user.id, exp_in=-60),
+        make_token(user.id, exp_in=-600),
         make_token(user.id, aud="anon"),
         make_token(user.id, iss="https://evil.example/auth/v1"),
     ):
         assert client.get("/api/v1/me", headers={"Authorization": f"Bearer {token}"}).status_code == 401
+
+
+def test_small_clock_skew_is_tolerated(client: TestClient, user: User) -> None:
+    """A token "issued in the future" by a few seconds (server clock behind Supabase) still works."""
+    ahead = make_token(user.id, iat_offset=30)
+    assert client.get("/api/v1/me", headers={"Authorization": f"Bearer {ahead}"}).status_code == 200
+    far_ahead = make_token(user.id, iat_offset=600)
+    assert client.get("/api/v1/me", headers={"Authorization": f"Bearer {far_ahead}"}).status_code == 401
 
 
 def test_me_returns_personal_org_and_usage(client: TestClient, user: User) -> None:

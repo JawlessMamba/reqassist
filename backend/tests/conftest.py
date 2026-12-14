@@ -106,6 +106,7 @@ def make_token(
     secret: str = JWT_SECRET,
     aud: str = "authenticated",
     iss: str | None = None,
+    iat_offset: int = 0,
 ) -> str:
     now = int(time.time())
     claims: dict[str, Any] = {
@@ -113,7 +114,7 @@ def make_token(
         "email": email,
         "aud": aud,
         "iss": iss or f"{SUPABASE_URL}/auth/v1",
-        "iat": now,
+        "iat": now + iat_offset,
         "exp": now + exp_in,
         "role": "authenticated",
         "user_metadata": {"full_name": "Test User"},
