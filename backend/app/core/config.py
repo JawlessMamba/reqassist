@@ -60,6 +60,22 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 60
     upload_rate_limit_per_minute: int = 5
 
+    @field_validator(
+        "supabase_url",
+        "supabase_service_role_key",
+        "supabase_jwt_secret",
+        "database_url",
+        "groq_api_key",
+        "gemini_api_key",
+        "frontend_origins",
+        mode="before",
+    )
+    @classmethod
+    def _strip_whitespace(cls, v: object) -> object:
+        # Values pasted into hosting dashboards often carry a stray space or newline, which breaks
+        # HTTP headers and URLs in ways that are hard to spot.
+        return v.strip() if isinstance(v, str) else v
+
     @field_validator("supabase_url")
     @classmethod
     def _strip_slash(cls, v: str) -> str:
