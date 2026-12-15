@@ -200,8 +200,8 @@ export function RequirementsTab({
         <EmptyState title="Nothing matches these filters" />
       ) : (
         <>
-          {/* Desktop: dense table with sticky header */}
-          <div className="hidden overflow-hidden rounded-md border border-line md:block">
+          {/* Desktop: dense table with sticky header. overflow-clip (not hidden) so the header sticks to the page, not to this box. */}
+          <div className="hidden overflow-clip rounded-md border border-line md:block">
             <table className="w-full border-collapse text-small">
               <thead className="sticky top-topbar z-10 bg-surface-1 text-left text-caption text-fg-secondary">
                 <tr className="h-9 border-b border-line-strong">
